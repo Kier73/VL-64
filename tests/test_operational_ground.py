@@ -175,7 +175,9 @@ nav=OperationalModelNavigator.restore(g,host,approved_hosts={g['observer_host']}
 token=nav.advance()
 print(json.dumps({'token':token,'head':nav.checkpoint()['checkpoint_digest'],'received_weights':nav.remote_weight_bytes_received}))
 '''
-    env=dict(os.environ);env['PYTHONPATH']=str(Path(__file__).resolve().parents[1])
+    root=Path(__file__).resolve().parents[1]
+    env=dict(os.environ)
+    env['PYTHONPATH']=os.pathsep.join(p for p in (str(root),str(root/'src'),env.get('PYTHONPATH','')) if p)
     sub=subprocess.run([sys.executable,'-c',script,str(values)],env=env,capture_output=True,text=True,check=True)
     result=json.loads(sub.stdout)
     assert result['token']==nav.advance()
