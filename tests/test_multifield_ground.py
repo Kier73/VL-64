@@ -5,7 +5,7 @@ import base64
 import hashlib
 
 import pytest
-from vld import domain_digest
+from vld64 import domain_digest
 from experiments.byte_fabric.multifield_ground import (
     MultiFieldNavigator, discover_multifield_ground,
 )

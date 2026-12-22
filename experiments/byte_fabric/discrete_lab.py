@@ -13,7 +13,7 @@ import json
 import time
 from pathlib import Path
 
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 from .ground_families import GroundFamilies
 from .quotient_ground import compile_observable_quotient
 

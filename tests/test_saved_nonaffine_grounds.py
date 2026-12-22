@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 from experiments.byte_fabric.ground_families import GroundFamilies
 from experiments.observer_intent.arbitrate import arbitrate, render_result
 

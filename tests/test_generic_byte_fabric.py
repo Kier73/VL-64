@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
-from vld import ObserverIntention, domain_digest
+from vld64 import ObserverIntention, domain_digest
 from experiments.byte_fabric.ground import (
     describe, ground_for_capture, QualifiedByteExecutor,
     OperationCapability, sha256,

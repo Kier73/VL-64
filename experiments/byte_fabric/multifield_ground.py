@@ -14,7 +14,7 @@ import json
 import math
 from collections import defaultdict
 
-from vld import domain_digest
+from vld64 import domain_digest
 
 MAX_FRAME=65536
 MAX_SPANS=16

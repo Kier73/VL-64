@@ -8,7 +8,7 @@ import struct
 import pytest
 
 from experiments.internet_lab import virtual_net as lab
-from vld import GitWireV2Parser
+from vld64 import GitWireV2Parser
 
 
 def test_graph_navigation_requires_witness_and_existing_nodes():
@@ -161,7 +161,7 @@ def test_dns_wire_parse_and_negative_controls():
 
 
 def test_git_smart_http_advertisement_includes_service_preamble(monkeypatch):
-    from vld import GitWireV2Parser as Parser
+    from vld64 import GitWireV2Parser as Parser
     payload = (Parser.encode_pkt_line("# service=git-upload-pack\n")
                + Parser.encode_pkt_line(None)
                + Parser.encode_pkt_line("version 2\n")

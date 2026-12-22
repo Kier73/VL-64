@@ -3,7 +3,7 @@ import base64
 import json
 from pathlib import Path
 
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 from experiments.byte_fabric.orbit_lab import experiment
 from experiments.byte_fabric.orbit_adapter import arbitrate_orbit,render_orbit_receipt
 

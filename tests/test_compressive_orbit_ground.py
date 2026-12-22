@@ -6,7 +6,7 @@ import hashlib
 import json
 
 import pytest
-from vld import domain_digest, affine_navigate
+from vld64 import domain_digest, affine_navigate
 from experiments.byte_fabric.orbit_ground import (
     SpanInterpreter, infer_ground, discover_ground, ComposedGroundNavigator,
 )

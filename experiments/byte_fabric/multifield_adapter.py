@@ -10,7 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from vld import ObserverIntention,domain_digest
+from vld64 import ObserverIntention,domain_digest
 
 from .multifield_ground import MultiFieldNavigator
 from .sources import acquire,DEFAULT_HOSTS

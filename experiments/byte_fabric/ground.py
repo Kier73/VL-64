@@ -14,7 +14,7 @@ import re
 import struct
 from dataclasses import dataclass
 
-from vld import domain_digest
+from vld64 import domain_digest
 
 MAX_INLINE = 4096
 MAX_FIELDS = 96

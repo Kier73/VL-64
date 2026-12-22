@@ -16,7 +16,7 @@ import json
 import math
 import struct
 
-from vld import StructuralLinearOperator,rms_norm,domain_digest
+from vld64 import StructuralLinearOperator,rms_norm,domain_digest
 from .hf_glance import (
     MODEL,REVISION,_read,_url,observe_model,
 )

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from vld import domain_digest
+from vld64 import domain_digest
 from experiments.model_fabric.execution_dag import (
     compile_decoder_dag, apply_rope, grouped_query_attention,
     swiglu, execute_tokens, MAX_RANGE,

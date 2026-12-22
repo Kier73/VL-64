@@ -13,7 +13,7 @@ import struct
 import sys
 from urllib.error import HTTPError
 
-from vld import domain_digest
+from vld64 import domain_digest
 from .execution_dag import MAX_RANGE, compile_decoder_dag, compile_pair_readout, execute_tokens
 from .hf_glance import _read, _url, range_bytes
 from .page_files import PageFiles

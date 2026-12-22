@@ -11,7 +11,7 @@ import json
 import math
 import struct
 
-from vld import StructuralLinearOperator, domain_digest, rms_norm
+from vld64 import StructuralLinearOperator, domain_digest, rms_norm
 
 MAX_RANGE = 65536  # bounded 64-KiB observer message, not model or core size
 DTYPE_SIZE = {"BF16": 2, "F32": 4}

@@ -10,7 +10,7 @@ import json
 import base64
 from pathlib import Path
 
-from vld import ObserverIntention, domain_digest
+from vld64 import ObserverIntention, domain_digest
 
 from .ground import QualifiedByteExecutor, ground_for_capture
 from .sources import DEFAULT_HOSTS, acquire

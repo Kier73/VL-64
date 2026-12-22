@@ -12,7 +12,7 @@ import json
 import math
 import struct
 
-from vld import SafetensorsGlance,domain_digest
+from vld64 import SafetensorsGlance,domain_digest
 
 HEADER_LIMIT=2**20
 MAX_TENSORS=4096

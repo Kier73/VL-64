@@ -16,7 +16,7 @@ import json
 import time
 from pathlib import Path
 
-from vld import ObserverIntention, domain_digest
+from vld64 import ObserverIntention, domain_digest
 from .active_ground import (
     ActionGroundNavigator, ActiveGroundSession,QualifiedResetProbe,action_ground,
 )

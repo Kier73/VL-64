@@ -1,7 +1,7 @@
 """The external observer can inspect qualified host capabilities first."""
 import json
 
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 from experiments.byte_fabric.extensions import (
     SourceRegistry, SourceCapability, DecoderRegistry,
 )

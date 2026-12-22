@@ -7,7 +7,7 @@ import pytest
 from experiments.model_fabric import execution_dag
 from experiments.model_fabric.execution_dag import compile_decoder_dag, compile_pair_readout, execute_tokens
 from test_execution_dag import qualified_host, scalar_reference, synthetic_pretrained_ground
-from vld import domain_digest
+from vld64 import domain_digest
 
 
 HOSTS = {"local-f32-observer"}

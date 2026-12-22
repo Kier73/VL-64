@@ -9,7 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from vld import ObserverIntention,domain_digest
+from vld64 import ObserverIntention,domain_digest
 from experiments.byte_fabric.sources import acquire,DEFAULT_HOSTS
 from experiments.byte_fabric.ground import _json_no_duplicates
 

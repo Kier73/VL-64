@@ -7,7 +7,7 @@ from collections import defaultdict
 
 import pytest
 
-from vld import domain_digest
+from vld64 import domain_digest
 from experiments.model_fabric.execution_dag import (
     compile_decoder_dag,QualifiedTensorReader,
 )

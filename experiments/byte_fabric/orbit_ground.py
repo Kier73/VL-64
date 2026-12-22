@@ -14,7 +14,7 @@ import json
 import math
 from dataclasses import dataclass
 
-from vld import affine_navigate, domain_digest
+from vld64 import affine_navigate, domain_digest
 
 MAX_SNAPSHOT = 65536
 MAX_HOPS = 8

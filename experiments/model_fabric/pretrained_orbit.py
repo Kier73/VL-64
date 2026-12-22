@@ -19,7 +19,7 @@ import struct
 import tempfile
 from pathlib import Path
 
-from vld import domain_digest
+from vld64 import domain_digest
 from .execution_dag import MAX_RANGE, QualifiedTensorReader
 from .pretrained_chain import GENESIS, admit_handoff, make_handoff
 from .pretrained_layer import MAX_POSITIONS, PreparedLayer, LAYER_TENSORS, _fingerprint

@@ -5,7 +5,7 @@ import math
 import struct
 import pytest
 
-from vld import StructuralLinearOperator, SafetensorsGlance
+from vld64 import StructuralLinearOperator, SafetensorsGlance
 from experiments.model_fabric.byte_lm import (
     fit_byte_lm,ByteLanguageGround,
 )
@@ -58,7 +58,7 @@ def test_untrusted_bigram_ground_is_not_exec_authority_or_fabricated_weights():
     changed=dict(original)
     changed["sparse_weights"]=[list(x) for x in original["sparse_weights"]]
     changed["sparse_weights"][0][2]+=1
-    from vld import domain_digest
+    from vld64 import domain_digest
     changed["ground_digest"]=domain_digest("vl64.trained-byte-language-ground.v1",{
         k:v for k,v in changed.items() if k!="ground_digest"})
     with pytest.raises(ValueError,match="counts"):

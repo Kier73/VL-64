@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 
-from vld import domain_digest, myhill_nerode_quotient
+from vld64 import domain_digest, myhill_nerode_quotient
 
 from .discrete_ground import DiscreteGroundNavigator, MAX_STEPS
 

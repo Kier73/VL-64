@@ -13,7 +13,7 @@ import json
 import time
 from pathlib import Path
 
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 from .active_ground import ActionGroundNavigator, ActionHypothesis, QualifiedResetProbe
 from .trace_synthesis import TraceDrivenDiscovery,TraceGroundSynthesizer
 from .sources import acquire

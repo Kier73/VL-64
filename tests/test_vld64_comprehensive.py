@@ -17,8 +17,8 @@ from fractions import Fraction
 import math, os, sys
 import pytest
 
-import vld
-from vld import (
+import vld64 as vld
+from vld64 import (
     canonical_bytes, domain_digest,
     ed25519_keypair_from_seed, ed25519_sign, ed25519_verify,
     k3_and, k3_or, k3_not, classify_interval_guard,

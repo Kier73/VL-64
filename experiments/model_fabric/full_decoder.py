@@ -16,7 +16,7 @@ import json
 import math
 import struct
 
-from vld import domain_digest, rms_norm
+from vld64 import domain_digest, rms_norm
 from .execution_dag import MAX_RANGE, QualifiedTensorReader
 from .pretrained_layer import PreparedLayer, _verify_layer_nodes
 from .pretrained_orbit import (

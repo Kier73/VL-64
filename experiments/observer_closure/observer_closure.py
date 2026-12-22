@@ -1,6 +1,6 @@
 """Finite nonlinear observer pullback closure (outside 64 KiB core)."""
 from dataclasses import dataclass
-from vld import monoid_power, ExactFieldMatrix, myhill_nerode_quotient
+from vld64 import monoid_power, ExactFieldMatrix, myhill_nerode_quotient
 
 
 def _pull(row, action):

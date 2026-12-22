@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from vld import ObserverIntention,domain_digest
+from vld64 import ObserverIntention,domain_digest
 from experiments.byte_fabric.active_ground import (
     ActionGroundNavigator,ActiveGroundSession,
 )

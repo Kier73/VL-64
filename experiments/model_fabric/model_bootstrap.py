@@ -114,7 +114,7 @@ def main():
     if command=="model-run":
         print(json.dumps(verified,sort_keys=True,indent=2))
         return
-    from vld.micro_control import cli_main
+    from vld64.micro_control import cli_main
     cli_main()
 
 

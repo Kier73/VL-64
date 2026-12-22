@@ -14,7 +14,7 @@ import json
 import time
 from pathlib import Path
 
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 
 from .multifield_ground import discover_multifield_ground,MultiFieldNavigator
 
@@ -24,7 +24,7 @@ COUNTER_AT=311
 
 
 def source_template():
-    original=Path("src/vld/__init__.py").read_bytes()
+    original=Path("src/vld64/__init__.py").read_bytes()
     if len(original)<FRAME_SIZE:
         raise ValueError("Cannot construct exact reference byte template")
     return original[:FRAME_SIZE]

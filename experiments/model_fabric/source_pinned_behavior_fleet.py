@@ -14,7 +14,7 @@ import re
 import threading
 from typing import Any, Callable, Mapping, Sequence
 
-from vld import ObserverIntention, domain_digest
+from vld64 import ObserverIntention, domain_digest
 from .virtual_page_fleet import VirtualModelPageFleet, ModelPageRefused, _name
 from .operational_ground import (
     _check_ground, canonical, digest, observe_operational_ground,

@@ -20,7 +20,7 @@ import re
 import threading
 from typing import Any, Mapping, Sequence
 
-from vld import ObserverIntention, domain_digest
+from vld64 import ObserverIntention, domain_digest
 
 SOURCE_SCHEMA = "mailcpu.external-virtual-structure.v1"
 SCHEMA = "vl64.virtual-model-page-fleet.v1"

@@ -26,7 +26,7 @@ import urllib.request
 from collections import deque
 from pathlib import Path
 
-from vld import GitWireV2Parser, domain_digest
+from vld64 import GitWireV2Parser, domain_digest
 
 SCHEMA = "vl64.internet-ground-observation.v1"
 MAX_BODY = 65536

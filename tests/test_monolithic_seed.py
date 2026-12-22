@@ -132,14 +132,14 @@ def test_bootstrap_ground_and_unknown_file_tampering_are_rejected(tmp_path):
 
 def test_mutation_of_checked_source_recomputes_ground_and_seed(tmp_path):
     copy=tmp_path/"repository"
-    (copy/"src/vld").mkdir(parents=True)
+    (copy/"src/vld64").mkdir(parents=True)
     (copy/"experiments/seed_fabric").mkdir(parents=True)
     for name,raw in input_sources(ROOT).items():
-        (copy/"src"/name).write_bytes(raw)
+        (copy/"src/vld64"/Path(name).name).write_bytes(raw)
     (copy/"experiments/seed_fabric/bootstrap.py").write_bytes(
         (ROOT/"experiments/seed_fabric/bootstrap.py").read_bytes())
     before,old_ground,_=build(copy)
-    source=copy/"src/vld/micro_translation.py"
+    source=copy/"src/vld64/micro_translation.py"
     source.write_bytes(source.read_bytes().replace(
         b"ObservedGround",b"ObservedGround",1)+b"\n# reproducibility-test\n")
     after,new_ground,_=build(copy)

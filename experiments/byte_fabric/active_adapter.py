@@ -10,7 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from vld import ObserverIntention, domain_digest
+from vld64 import ObserverIntention, domain_digest
 from .active_ground import (
     ActiveGroundSession,ActionGroundNavigator,
 )

@@ -12,7 +12,7 @@ import hashlib
 import json
 import math
 import random
-from vld import StructuralLinearOperator,rms_norm,domain_digest
+from vld64 import StructuralLinearOperator,rms_norm,domain_digest
 from .tensor_ground import pack_f32_safetensors,read_f32_tensors
 
 WEIGHT_NAMES=("embed","lm_head","rms","wk","wo","wq","wv")

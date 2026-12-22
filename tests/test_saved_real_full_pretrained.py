@@ -11,7 +11,7 @@ import json
 import math
 from pathlib import Path
 
-from vld import domain_digest
+from vld64 import domain_digest
 from experiments.model_fabric.execution_dag import compile_decoder_dag, MAX_RANGE
 from experiments.model_fabric.pretrained_layer import LAYER_TENSORS
 

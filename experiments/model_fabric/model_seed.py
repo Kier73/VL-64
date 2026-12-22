@@ -42,8 +42,8 @@ def model_seed_members(root=ROOT,*,capsule=None):
     if verified["status"]!="VERIFIED_LOCAL_REPLAY_OF_PRETRAINED_TENSOR_SLICE":
         raise ValueError("Unverified actual model slice Ground")
     model_bytes=canonical(capsule)
-    bootstrap=(root/BOOTSTRAP).read_bytes()
-    operator=(root/INTERPRETER).read_bytes()
+    bootstrap=(root/BOOTSTRAP).read_bytes().replace(b"from vld64",b"from vld")
+    operator=(root/INTERPRETER).read_bytes().replace(b"from vld64",b"from vld")
     src_files=software["source_files"]
     manifest={
         "schema":"vl64.pretrained-model-seed.v1",

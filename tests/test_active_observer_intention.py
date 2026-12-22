@@ -1,7 +1,7 @@
 """Saved active experiment descriptions through the external observer channel."""
 import json
 
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 from experiments.byte_fabric.active_lab import (
     controlled_experiment, candidate_models, independent_host,
 )
@@ -67,7 +67,7 @@ def test_action_intention_rejects_malformed_and_nonexistent_ground(tmp_path):
 
 
 def test_proposed_plan_cannot_forge_predicted_outputs_with_rehashed_digest():
-    from vld import domain_digest
+    from vld64 import domain_digest
     session=ActiveGroundSession(candidate_models())
     p=session.plan(max_depth=2)
     p["predicted_partitions"][0]["outputs_hex"]=["never","seen"]

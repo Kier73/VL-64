@@ -15,7 +15,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from vld import domain_digest
+from vld64 import domain_digest
 from .tensor_ground import HEADER_LIMIT,observe_safetensors_header
 
 MODEL="HuggingFaceTB/SmolLM2-135M"

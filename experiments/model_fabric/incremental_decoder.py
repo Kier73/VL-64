@@ -9,7 +9,7 @@ No sampler, tokenizer or remote processor authorization is implied.
 """
 from __future__ import annotations
 
-from vld import domain_digest
+from vld64 import domain_digest
 from .execution_dag import QualifiedTensorReader
 from .pretrained_layer import PreparedLayer, _verify_layer_nodes
 from .pretrained_orbit import ContentAddressedPages, _static_weight_identity

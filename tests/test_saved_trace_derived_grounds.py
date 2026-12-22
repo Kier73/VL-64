@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from vld import ObserverIntention, domain_digest
+from vld64 import ObserverIntention, domain_digest
 from experiments.byte_fabric.trace_synthesis import TraceLedger,TraceGroundSynthesizer
 from experiments.byte_fabric.active_ground import ActionHypothesis,ActionGroundNavigator
 from experiments.observer_intent.arbitrate import arbitrate,render_result

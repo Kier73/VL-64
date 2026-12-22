@@ -19,7 +19,7 @@ import pytest
 from experiments.model_fabric.virtual_page_fleet import (
     HostedModelSource, ModelPageRefused, VirtualModelPageFleet, _hash,
 )
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 
 BASE_SHA = "08c8657f02291e11b6f6b63e0e16014f8e748518"
 NAME = "deepseek-ai/DeepSeek-V4.1-Flash-1017"

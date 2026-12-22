@@ -145,7 +145,7 @@ def test_portable_pretrained_ground_replays_the_exact_pretrained_slice_offline(m
 
 def test_tampered_portable_pretrained_ground_cannot_replay(monkeypatch):
     from experiments.model_fabric.slice_ground import replay_slice_ground
-    from vld import domain_digest
+    from vld64 import domain_digest
     manifest,_,_,_=fake_pretrained(monkeypatch)
     _,capsule=remote.execute_remote_q_slice(observed=manifest,return_slice=True)
     changed=dict(capsule)

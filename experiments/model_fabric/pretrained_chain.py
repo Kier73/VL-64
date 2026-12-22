@@ -12,7 +12,7 @@ import hashlib
 import math
 import struct
 
-from vld import domain_digest
+from vld64 import domain_digest
 from .execution_dag import MAX_RANGE, QualifiedTensorReader
 from .pretrained_layer import MAX_POSITIONS, PreparedLayer, _fingerprint
 

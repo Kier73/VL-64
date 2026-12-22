@@ -1,8 +1,8 @@
 """Core audit: canonical hashes and 4 KiB page size cannot admit invalid values."""
 import pytest
 
-from vld.micro_kernel import canonical_bytes, domain_digest
-from vld.micro_substrates import PageSpace
+from vld64.micro_kernel import canonical_bytes, domain_digest
+from vld64.micro_substrates import PageSpace
 
 
 @pytest.mark.parametrize('value',[float('nan'),float('inf'),-float('inf')])

@@ -5,7 +5,7 @@ import struct
 from pathlib import Path
 
 import pytest
-from vld import domain_digest
+from vld64 import domain_digest
 from experiments.model_fabric.execution_dag import compile_decoder_dag
 from experiments.model_fabric.full_decoder import StreamingDecoder
 from experiments.model_fabric.incremental_decoder import IncrementalDecoder

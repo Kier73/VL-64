@@ -2,7 +2,7 @@
 import struct
 
 import pytest
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 from experiments.byte_fabric.sources import capture_bytes
 from experiments.byte_fabric.extensions import (
     SourceCapability, SourceRegistry, DecoderRegistry,

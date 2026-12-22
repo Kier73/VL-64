@@ -16,7 +16,7 @@ import math
 import re
 from dataclasses import dataclass
 
-from vld import domain_digest
+from vld64 import domain_digest
 
 MAX_MODELS=32
 MAX_STATES=128

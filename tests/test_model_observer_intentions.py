@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 from experiments.model_fabric.byte_lm import fit_byte_lm
 from experiments.model_fabric.tiny_attention import deterministic_local_neural_weights
 from experiments.observer_intent.arbitrate import arbitrate,render_result

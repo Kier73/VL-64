@@ -3,8 +3,8 @@ from pathlib import Path
 import math
 
 import pytest
-import vld
-from vld import ObservedGround
+import vld64 as vld
+from vld64 import ObservedGround
 
 
 def cycle_samples():

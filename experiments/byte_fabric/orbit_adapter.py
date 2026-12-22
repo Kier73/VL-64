@@ -6,7 +6,7 @@ import hashlib
 import binascii
 from pathlib import Path
 
-from vld import ObserverIntention, domain_digest
+from vld64 import ObserverIntention, domain_digest
 from .ground_families import GroundFamilies
 from .sources import DEFAULT_HOSTS, acquire
 

@@ -14,7 +14,7 @@ import hashlib
 import json
 from typing import Sequence
 
-from vld import ObservedGround, domain_digest
+from vld64 import ObservedGround, domain_digest
 
 MAX_SNAPSHOT = 65536
 MAX_STATES = 4096

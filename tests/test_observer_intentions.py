@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 import pytest
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 from experiments.observer_intent import arbitrate as layer
 
 
@@ -176,7 +176,7 @@ def test_github_document_intent_is_supported_without_hf_calls(monkeypatch):
 
 
 def test_compact_vl64_source_budget():
-    import vld
+    import vld64 as vld
     root = Path(vld.__file__).parent
     assert sum(p.stat().st_size for p in root.glob("*.py")) <= 65536
 

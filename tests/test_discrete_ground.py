@@ -6,7 +6,7 @@ import hashlib
 import json
 
 import pytest
-from vld import ObservedGround, ObserverIntention, domain_digest
+from vld64 import ObservedGround, ObserverIntention, domain_digest
 from experiments.byte_fabric.discrete_ground import (
     discover_discrete_ground, DiscreteGroundNavigator,
 )

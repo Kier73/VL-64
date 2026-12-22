@@ -88,7 +88,7 @@ def model_bootstrap(root):
 
 def model_sources(root):
     """P(S) retains exact imported model definitions and the complete decoder and local reader."""
-    core = root / "src/vld"
+    core = root / "src/vld64"
     model = root / "experiments/model_fabric"
     sources = {
         "vld/__init__.py": (
@@ -124,7 +124,10 @@ def model_sources(root):
     }
     for module, names in selections.items():
         sources[f"vld/{module}.py"] = source_declarations(core / f"{module}.py", names, used_imports_only=True)
-    return sources
+    return {
+        k: v.replace(b"from vld64", b"from vld").replace(b"import vld64 as vld", b"import vld")
+        for k, v in sources.items()
+    }
 
 
 def external_sources(root):

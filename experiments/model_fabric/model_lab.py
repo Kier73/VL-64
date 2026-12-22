@@ -12,7 +12,7 @@ import json
 import time
 from pathlib import Path
 
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 from .byte_lm import ByteLanguageGround,fit_byte_lm
 from .tiny_attention import (
     TinyCausalAttentionGround,deterministic_local_neural_weights,

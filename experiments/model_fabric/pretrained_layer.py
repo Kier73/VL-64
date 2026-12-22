@@ -11,7 +11,7 @@ import hashlib
 import math
 import struct
 
-from vld import StructuralLinearOperator, domain_digest, rms_norm
+from vld64 import StructuralLinearOperator, domain_digest, rms_norm
 from .execution_dag import (QualifiedTensorReader, apply_rope,
                             grouped_query_attention, swiglu)
 

@@ -3,7 +3,7 @@ import hashlib
 import json
 
 import pytest
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 from experiments.byte_fabric.discrete_ground import (
     discover_discrete_ground,DiscreteGroundNavigator,
 )
@@ -110,7 +110,7 @@ def test_invalid_labels_or_broken_quotient_rejected():
     forged=dict(q["ground"])
     forged["classes"]=[dict(c) for c in forged["classes"]]
     forged["classes"][0]["next"]=999
-    from vld import domain_digest
+    from vld64 import domain_digest
     forged["ground_digest"]=domain_digest("vl64.observable-quotient-ground.v1",
         {k:v for k,v in forged.items() if k!="ground_digest"})
     with pytest.raises(ValueError):

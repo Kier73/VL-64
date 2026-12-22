@@ -13,7 +13,7 @@ import json
 import time
 from pathlib import Path
 
-from vld import ObserverIntention, affine_navigate
+from vld64 import ObserverIntention, affine_navigate
 from .orbit_ground import discover_ground, ComposedGroundNavigator
 
 

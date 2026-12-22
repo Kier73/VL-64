@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 
-from vld import domain_digest
+from vld64 import domain_digest
 from .ground import QualifiedByteExecutor
 
 

@@ -2,7 +2,7 @@
 import base64
 import json
 
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 from experiments.byte_fabric.multifield_lab import (
     experiment,source_template,frame,observed_edges,
 )

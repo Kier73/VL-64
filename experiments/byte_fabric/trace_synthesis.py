@@ -13,7 +13,7 @@ import itertools
 import json
 import re
 
-from vld import domain_digest
+from vld64 import domain_digest
 from .active_ground import (
     MAX_ACTIONS, MAX_OUTPUT, MAX_WORD, ActiveGroundSession,
     QualifiedResetProbe, action_ground, ActionHypothesis,

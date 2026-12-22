@@ -16,7 +16,7 @@ import zipfile
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
-SOURCE=Path("src/vld")
+SOURCE=Path("src/vld64")
 BOOTSTRAP=Path("experiments/seed_fabric/bootstrap.py")
 MANIFEST="vl64/manifest.json"
 GROUND="vl64/system_ground.json"

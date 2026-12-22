@@ -8,7 +8,7 @@ import struct
 from pathlib import Path
 
 import pytest
-from vld import ObserverIntention
+from vld64 import ObserverIntention
 from experiments.byte_fabric.ground import (
     QualifiedByteExecutor, OperationCapability, ground_for_capture,
 )

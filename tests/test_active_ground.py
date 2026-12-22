@@ -5,7 +5,7 @@ import hashlib
 
 import pytest
 
-from vld import domain_digest
+from vld64 import domain_digest
 from experiments.byte_fabric.active_ground import (
     ActionGroundNavigator, ActionHypothesis, ActiveGroundSession,
     QualifiedResetProbe, action_ground,

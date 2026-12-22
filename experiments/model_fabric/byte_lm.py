@@ -12,7 +12,7 @@ import json
 import math
 from collections import Counter
 
-from vld import StructuralLinearOperator, domain_digest
+from vld64 import StructuralLinearOperator, domain_digest
 
 VOCAB=256
 MAX_COUNT=2**31-1

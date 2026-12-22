@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 import pytest
-from vld import domain_digest
+from vld64 import domain_digest
 from experiments.model_fabric.execution_dag import compile_decoder_dag
 from experiments.model_fabric.full_decoder import (
     StreamingDecoder, save_full_checkpoint, load_full_checkpoint,
