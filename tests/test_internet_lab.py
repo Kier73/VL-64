@@ -247,3 +247,34 @@ def test_offline_dataset_packet_verification_and_adversarial_edits():
     report["observations"][0]["raw_packet_b64"] = "not:::base64"
     resign()
     assert lab.verify_dataset(report)["status"] == "REJECTED"
+
+
+def test_git_wire_head_match_requires_exact_runner_revision():
+    revision = "a" * 40
+    assert lab.git_wire_head_matches_revision([revision], revision)
+    assert not lab.git_wire_head_matches_revision(["b" * 40], revision)
+    assert not lab.git_wire_head_matches_revision([revision], "")
+    assert not lab.git_wire_head_matches_revision([revision], "not-a-commit")
+
+
+def test_remote_reachability_accepts_either_independent_route():
+    assert lab.remote_reachability_satisfied({
+        "github_navigation_unresolved": False,
+        "git_wire_rest_head_match": None,
+        "git_wire_local_head_match": False,
+    })
+    assert lab.remote_reachability_satisfied({
+        "github_navigation_unresolved": True,
+        "git_wire_rest_head_match": True,
+        "git_wire_local_head_match": False,
+    })
+    assert lab.remote_reachability_satisfied({
+        "github_navigation_unresolved": True,
+        "git_wire_rest_head_match": None,
+        "git_wire_local_head_match": True,
+    })
+    assert not lab.remote_reachability_satisfied({
+        "github_navigation_unresolved": True,
+        "git_wire_rest_head_match": None,
+        "git_wire_local_head_match": False,
+    })
