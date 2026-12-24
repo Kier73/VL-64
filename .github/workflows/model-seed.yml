@@ -60,7 +60,7 @@ jobs:
           verified=json.loads((p/"model-seed-verified.json").read_text())
           assert raw==again
           assert len(raw)<=65536
-          assert report["core_source_bytes"]==sum(p.stat().st_size for p in Path("src/vld").glob("*.py"))
+          assert report["core_source_bytes"]==sum(p.stat().st_size for p in Path("src/vld64").glob("*.py"))
           assert report["core_source_bytes"]<=65536
           assert replay==replay_slice_ground(capsule)
           assert replay["actual_model_weight_bytes"]==5760
