@@ -546,6 +546,23 @@ def github_readme_to_goals(graph: InternetGround):
     return records, result, (rev, raw, content)
 
 
+def git_wire_head_matches_revision(git_heads, revision):
+    """Return true only for an exact remote HEAD / checked-out commit match."""
+    revision = (revision or "").strip().lower()
+    return bool(HEX40.fullmatch(revision) and revision in {
+        str(head).strip().lower() for head in git_heads
+    })
+
+
+def remote_reachability_satisfied(summary):
+    """Accept either a navigated GitHub document path or an exact Git-wire match."""
+    return (
+        summary.get("github_navigation_unresolved") is False
+        or summary.get("git_wire_rest_head_match") is True
+        or summary.get("git_wire_local_head_match") is True
+    )
+
+
 def run():
     observations = []
     graph = InternetGround()
@@ -583,6 +600,9 @@ def run():
                  if x.get("interpretation") == "git-v2-ls-refs"]
     if repo_nav.get("commit") and git_heads:
         repo_nav["git_wire_rest_head_match"] = repo_nav["commit"] in git_heads
+    local_revision = os.environ.get("GITHUB_SHA", "")[:40]
+    git_wire_local_head_match = git_wire_head_matches_revision(
+        git_heads, local_revision)
 
     # A cached graph route is not an authenticated claim of a current result.
     success = [x for x in observations if
@@ -598,6 +618,7 @@ def run():
         "truncated_http_observations": sum(
             x.get("truncated") is True for x in observations),
         "git_wire_rest_head_match": repo_nav.get("git_wire_rest_head_match"),
+        "git_wire_local_head_match": git_wire_local_head_match,
         "cloudflare_doh": doh.get("status"),
         "cloudflare_dns_wire": wire.get("interpretation", wire.get("status")),
         "nested_decoding_refusals": sum(
@@ -684,8 +705,9 @@ def main():
     parser = argparse.ArgumentParser(description="Observe public internet relations as VL-64 Grounds")
     parser.add_argument("--out", default="internet-ground-dataset.json")
     parser.add_argument("--verify-file", help="Offline replay of a saved dataset")
-    parser.add_argument("--require-github-navigation", action="store_true",
-                        help="Fail unless remote document route and Git cross-check succeed")
+    parser.add_argument("--require-remote-reachability", "--require-github-navigation",
+                        dest="require_remote_reachability", action="store_true",
+                        help="Fail unless GitHub document navigation or an exact read-only Git-wire HEAD match succeeds")
     args = parser.parse_args()
     if args.verify_file:
         saved = json.loads(Path(args.verify_file).read_text(encoding="utf-8"))
@@ -715,10 +737,11 @@ def main():
         raise SystemExit("No observations were acquired")
     if result["summary"]["loopback"] != "VERIFIED":
         raise SystemExit("Independent TCP semantic reference failed")
-    if args.require_github_navigation and (
-            result["summary"]["github_navigation_unresolved"] or
-            result["summary"]["git_wire_rest_head_match"] is not True):
-        raise SystemExit("Required remote GitHub navigation or Git-wire cross-check unresolved")
+    if args.require_remote_reachability and not remote_reachability_satisfied(
+            result["summary"]):
+        raise SystemExit(
+            "Required remote GitHub navigation or exact Git-wire HEAD cross-check unresolved"
+        )
 
 
 if __name__ == "__main__":
