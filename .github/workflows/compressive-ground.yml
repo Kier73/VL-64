@@ -25,6 +25,10 @@ jobs:
           python-version: "${{ matrix.python-version }}"
       - name: Install VL-64 test dependencies
         run: python -m pip install -e ".[dev]"
+      - name: Check canonical and legacy namespace entry points
+        run: |
+          python -m vld --help >/dev/null
+          python -m vld64 --help >/dev/null
       - name: Check all byte, observer and compressed Ground contracts
         run: python -m pytest -q tests/
       - name: Learn Ground from observations and navigate trillion-step orbit
