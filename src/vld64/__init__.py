@@ -33,7 +33,9 @@ from .micro_control import (
 )
 
 __version__ = "0.7.0"
+API_CONTRACT_VERSION = "vld64.api.v1"
 __all__ = [
+    "API_CONTRACT_VERSION",
     "canonical_bytes", "domain_digest",
     "ed25519_keypair_from_seed", "ed25519_sign", "ed25519_verify",
     "k3_and", "k3_or", "k3_not", "classify_interval_guard",
