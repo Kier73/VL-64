@@ -38,7 +38,7 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          from vld import affine_navigate
+          from vld64 import affine_navigate
           from experiments.byte_fabric.orbit_ground import ComposedGroundNavigator
           report=json.loads(Path("artifacts/compressed-ground-report.json").read_text())
           descriptor=json.loads(Path("artifacts/learned-orbit-ground.json").read_text())
@@ -54,7 +54,9 @@ jobs:
           assert len({x["relation"] for x in navigation["stage_receipts"]})==4
           interpreter=ComposedGroundNavigator(descriptor)
           assert interpreter.check_against_core(10**12)
-          source=sum(p.stat().st_size for p in Path("src/vld").glob("*.py"))
+          core_files=list(Path("src/vld64").glob("*.py"))
+          assert core_files, "VL-64 core package missing at src/vld64"
+          source=sum(p.stat().st_size for p in core_files)
           assert source<=65536, source
           print("VL64_GROUND_RUNTIME_BYTES", source)
           print("VL64_COMPRESSED_REPLAY",json.dumps({
