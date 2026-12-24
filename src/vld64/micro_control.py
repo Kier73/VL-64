@@ -272,9 +272,9 @@ def run_self_verification() -> Dict[str, Any]:
     }
 
 def cli_main():
-    parser = argparse.ArgumentParser(description="μVLD-64: 64 KiB Universal Virtual Layer Dynamics CLI")
+    parser = argparse.ArgumentParser(description="uVLD-64: 64 KiB Universal Virtual Layer Dynamics CLI")
     sub = parser.add_subparsers(dest="command")
-    sub.add_parser("verify", help="Run μVLD-64 invariant self-checks")
+    sub.add_parser("verify", help="Run uVLD-64 invariant self-checks")
     sub.add_parser("info", help="Display package architecture metadata")
     nav = sub.add_parser("navigate", help="Execute affine orbit jump")
     nav.add_argument("--a", type=int, default=5)
