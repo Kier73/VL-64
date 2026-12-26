@@ -19,3 +19,4 @@ vld64 = "vld64.micro_control:cli_main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["vld64*", "vld*"]

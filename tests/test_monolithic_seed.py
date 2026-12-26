@@ -141,7 +141,7 @@ def test_mutation_of_checked_source_recomputes_ground_and_seed(tmp_path):
     before,old_ground,_=build(copy)
     source=copy/"src/vld64/micro_translation.py"
     source.write_bytes(source.read_bytes().replace(
-        b"`views` maps",b"`views` MAPS",1))
+        b"`views` maps", b"`views` MAPS", 1))
     after,new_ground,_=build(copy)
     assert before!=after
     assert old_ground["ground_digest"]!=new_ground["ground_digest"]
