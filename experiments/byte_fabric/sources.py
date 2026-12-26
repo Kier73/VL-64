@@ -19,6 +19,10 @@ from pathlib import Path
 from .ground import sha256
 
 MAX_CAPTURE = 65536
+HTTP_MAX_ATTEMPTS = 3
+HTTP_RETRYABLE_STATUSES = frozenset({408, 425, 429, 500, 502, 503, 504})
+HTTP_RETRY_BASE_SECONDS = 0.1
+HTTP_RETRY_MAX_SECONDS = 2.0
 DEFAULT_HOSTS = frozenset({
     "example.com", "www.cloudflare.com", "raw.githubusercontent.com",
     "github.com", "api.github.com", "huggingface.co",
@@ -87,6 +91,16 @@ def _public_host(hostname):
             raise ValueError("DNS resolved to nonpublic address")
 
 
+def _http_retry_delay(attempt: int, headers=None) -> float:
+    """Bounded backoff for idempotent GET retries; Retry-After is capped."""
+    delay = min(HTTP_RETRY_MAX_SECONDS,
+                HTTP_RETRY_BASE_SECONDS * (2 ** max(0, attempt - 1)))
+    retry_after = (headers.get("Retry-After") if headers is not None else None)
+    if isinstance(retry_after, str) and retry_after.isdecimal():
+        delay = max(delay, min(HTTP_RETRY_MAX_SECONDS, float(retry_after)))
+    return min(HTTP_RETRY_MAX_SECONDS, delay)
+
+
 def read_https(url: str, *, approved_hosts, max_bytes: int,
                byte_range=False):
     parsed = urllib.parse.urlsplit(url)
@@ -100,52 +114,66 @@ def read_https(url: str, *, approved_hosts, max_bytes: int,
     if byte_range:
         headers["Range"] = f"bytes=0-{max_bytes-1}"
     request = urllib.request.Request(url, method="GET", headers=headers)
+    opener = urllib.request.build_opener(NoRedirect)
     begin = time.perf_counter_ns()
-    try:
+    for attempt in range(1, HTTP_MAX_ATTEMPTS + 1):
         try:
-            response = urllib.request.build_opener(NoRedirect).open(request, timeout=10)
-        except urllib.error.HTTPError as e:
-            response = e
-        with response:
-            status = response.status if hasattr(response, "status") else response.code
-            if status not in (200, 206):
-                raise ValueError(f"HTTP response not accepted: {status}")
-            if response.headers.get("Content-Encoding", "identity").lower() != "identity":
-                raise ValueError("Compressed remote representation not accepted")
-            data = response.read(max_bytes + 1)
-            if status == 206:
-                cr = response.headers.get("Content-Range", "")
-                match = re.fullmatch(r"bytes 0-(\d+)/(\d+)", cr)
-                if not match:
-                    raise ValueError("Invalid Content-Range")
-                last, total = map(int, match.groups())
-                if last >= total or len(data) != last + 1 or len(data) > max_bytes:
-                    raise ValueError("Range response does not match observed bytes")
-                complete = (len(data) == total)
-            else:
-                length = response.headers.get("Content-Length")
-                total = int(length) if length and length.isdigit() else None
-                complete = (len(data) <= max_bytes and
-                            (total is None or total == len(data)))
-            truncated = len(data) > max_bytes
-            data = data[:max_bytes]
-            if truncated:
-                complete = False
-            return capture_bytes(
-                data, url, complete=complete, total_bytes=total,
-                transport={
-                    "kind": "https", "http_status": status,
-                    "range_requested": byte_range,
-                    "content_range": response.headers.get("Content-Range"),
-                    "content_type": (response.headers.get("Content-Type") or "")[:100],
-                    "etag": (response.headers.get("ETag") or "")[:120],
-                    "elapsed_ms": round((time.perf_counter_ns()-begin)/1e6, 3),
-                    "redirect_followed": False,
-                    "truncated": truncated,
-                })
-    except (OSError, urllib.error.URLError) as e:
-        raise ValueError("HTTPS acquisition unsuccessful: " + type(e).__name__) from e
-
+            try:
+                response = opener.open(request, timeout=10)
+            except urllib.error.HTTPError as error:
+                response = error
+            with response:
+                status = response.status if hasattr(response, "status") else response.code
+                if status in HTTP_RETRYABLE_STATUSES and attempt < HTTP_MAX_ATTEMPTS:
+                    time.sleep(_http_retry_delay(attempt, response.headers))
+                    continue
+                if status not in (200, 206):
+                    if status in HTTP_RETRYABLE_STATUSES:
+                        raise ValueError(
+                            f"HTTP response not accepted after {attempt} attempts: {status}")
+                    raise ValueError(f"HTTP response not accepted: {status}")
+                if response.headers.get("Content-Encoding", "identity").lower() != "identity":
+                    raise ValueError("Compressed remote representation not accepted")
+                data = response.read(max_bytes + 1)
+                if status == 206:
+                    cr = response.headers.get("Content-Range", "")
+                    match = re.fullmatch(r"bytes 0-(\\d+)/(\\d+)", cr)
+                    if not match:
+                        raise ValueError("Invalid Content-Range")
+                    last, total = map(int, match.groups())
+                    if last >= total or len(data) != last + 1 or len(data) > max_bytes:
+                        raise ValueError("Range response does not match observed bytes")
+                    complete = (len(data) == total)
+                else:
+                    length = response.headers.get("Content-Length")
+                    total = int(length) if length and length.isdigit() else None
+                    complete = (len(data) <= max_bytes and
+                                (total is None or total == len(data)))
+                truncated = len(data) > max_bytes
+                data = data[:max_bytes]
+                if truncated:
+                    complete = False
+                return capture_bytes(
+                    data, url, complete=complete, total_bytes=total,
+                    transport={
+                        "kind": "https", "http_status": status,
+                        "range_requested": byte_range,
+                        "content_range": response.headers.get("Content-Range"),
+                        "content_type": (response.headers.get("Content-Type") or "")[:100],
+                        "etag": (response.headers.get("ETag") or "")[:120],
+                        "elapsed_ms": round((time.perf_counter_ns()-begin)/1e6, 3),
+                        "redirect_followed": False,
+                        "truncated": truncated,
+                        "attempt_count": attempt,
+                        "retry_count": attempt - 1,
+                    })
+        except (OSError, urllib.error.URLError, TimeoutError) as error:
+            if attempt >= HTTP_MAX_ATTEMPTS:
+                raise ValueError(
+                    "HTTPS acquisition unsuccessful after "
+                    f"{attempt} attempts: {type(error).__name__}") from error
+            time.sleep(_http_retry_delay(attempt))
+    raise ValueError("HTTPS acquisition exhausted retry budget")
 
 def acquire(target: str, *, root: Path, approved_hosts=DEFAULT_HOSTS,
             max_bytes=MAX_CAPTURE, byte_range=False):
