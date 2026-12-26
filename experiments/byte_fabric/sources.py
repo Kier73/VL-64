@@ -137,7 +137,7 @@ def read_https(url: str, *, approved_hosts, max_bytes: int,
                 data = response.read(max_bytes + 1)
                 if status == 206:
                     cr = response.headers.get("Content-Range", "")
-                    match = re.fullmatch(r"bytes 0-(\\d+)/(\\d+)", cr)
+                    match = re.fullmatch(r"bytes 0-(\d+)/(\d+)", cr)
                     if not match:
                         raise ValueError("Invalid Content-Range")
                     last, total = map(int, match.groups())
