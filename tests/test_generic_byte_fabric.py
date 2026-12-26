@@ -15,6 +15,7 @@ from experiments.byte_fabric.ground import (
     describe, ground_for_capture, QualifiedByteExecutor,
     OperationCapability, sha256,
 )
+import experiments.byte_fabric.sources as source
 from experiments.byte_fabric.sources import (
     acquire, capture_bytes, DEFAULT_HOSTS, read_https, NoRedirect,
 )
@@ -346,3 +347,84 @@ def test_plugin_returning_unrepresentable_bytes_cannot_publish_receipt():
                       lambda data,opts: {"unserializable": {1,2}})
     result = registry.execute(cap, ground, "bad-result")
     assert result == {"status": "UNRESOLVED", "reason": "INVALID_OPERATOR_RESULT"}
+
+
+def test_https_retries_transient_503_and_records_attempt_count(monkeypatch):
+    calls = []
+    sleeps = []
+
+    class Response:
+        status = 200
+        code = 200
+        headers = {"Content-Encoding": "identity", "Content-Length": "4",
+                   "Content-Type": "application/octet-stream", "ETag": "stable"}
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            return None
+        def read(self, count):
+            return b"test"
+
+    class Opener:
+        def open(self, request, timeout):
+            calls.append((request.full_url, timeout))
+            if len(calls) == 1:
+                raise source.urllib.error.HTTPError(
+                    request.full_url, 503, "Service Unavailable",
+                    {"Retry-After": "0"}, io.BytesIO(b"temporary"))
+            return Response()
+
+    monkeypatch.setattr(source, "_public_host", lambda hostname: None)
+    monkeypatch.setattr(source.urllib.request, "build_opener", lambda *args: Opener())
+    monkeypatch.setattr(source.time, "sleep", lambda delay: sleeps.append(delay))
+
+    captured = read_https("https://example.com/resource",
+                          approved_hosts=DEFAULT_HOSTS, max_bytes=8)
+    assert captured["data"] == b"test"
+    assert captured["complete"] is True
+    assert len(calls) == 2
+    assert sleeps == [source.HTTP_RETRY_BASE_SECONDS]
+    assert captured["transport"]["attempt_count"] == 2
+    assert captured["transport"]["retry_count"] == 1
+
+
+def test_https_does_not_retry_permanent_client_errors(monkeypatch):
+    calls = []
+    sleeps = []
+
+    class Opener:
+        def open(self, request, timeout):
+            calls.append(request.full_url)
+            raise source.urllib.error.HTTPError(
+                request.full_url, 404, "Not Found", {}, io.BytesIO(b"missing"))
+
+    monkeypatch.setattr(source, "_public_host", lambda hostname: None)
+    monkeypatch.setattr(source.urllib.request, "build_opener", lambda *args: Opener())
+    monkeypatch.setattr(source.time, "sleep", lambda delay: sleeps.append(delay))
+
+    with pytest.raises(ValueError, match="HTTP response not accepted: 404"):
+        read_https("https://example.com/missing",
+                   approved_hosts=DEFAULT_HOSTS, max_bytes=8)
+    assert len(calls) == 1
+    assert sleeps == []
+
+
+def test_https_stops_after_bounded_transient_retry_budget(monkeypatch):
+    calls = []
+    sleeps = []
+
+    class Opener:
+        def open(self, request, timeout):
+            calls.append(request.full_url)
+            raise source.urllib.error.HTTPError(
+                request.full_url, 503, "Service Unavailable", {}, io.BytesIO(b"busy"))
+
+    monkeypatch.setattr(source, "_public_host", lambda hostname: None)
+    monkeypatch.setattr(source.urllib.request, "build_opener", lambda *args: Opener())
+    monkeypatch.setattr(source.time, "sleep", lambda delay: sleeps.append(delay))
+
+    with pytest.raises(ValueError, match="after 3 attempts: 503"):
+        read_https("https://example.com/unavailable",
+                   approved_hosts=DEFAULT_HOSTS, max_bytes=8)
+    assert len(calls) == source.HTTP_MAX_ATTEMPTS
+    assert sleeps == [0.1, 0.2]
