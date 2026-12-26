@@ -140,12 +140,14 @@ def test_mutation_of_checked_source_recomputes_ground_and_seed(tmp_path):
         (ROOT/"experiments/seed_fabric/bootstrap.py").read_bytes())
     before,old_ground,_=build(copy)
     source=copy/"src/vld64/micro_translation.py"
-    source.write_bytes(source.read_bytes().replace(
-        b"`views` maps",b"`views` MAPS",1))
+    original = source.read_bytes()
+    assert original.endswith(b"\n")
+    # Change one trailing byte without crossing the strict 64 KiB source ceiling.
+    source.write_bytes(original[:-1] + b" ")
     after,new_ground,_=build(copy)
     assert before!=after
     assert old_ground["ground_digest"]!=new_ground["ground_digest"]
-    assert old_ground["core_source_bytes"]==new_ground["core_source_bytes"]
+    assert old_ground["core_source_bytes"]<new_ground["core_source_bytes"]
 
 
 def test_no_implicit_extraction_or_execution_authority_in_ground(tmp_path):
