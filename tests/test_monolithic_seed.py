@@ -145,7 +145,7 @@ def test_mutation_of_checked_source_recomputes_ground_and_seed(tmp_path):
     after,new_ground,_=build(copy)
     assert before!=after
     assert old_ground["ground_digest"]!=new_ground["ground_digest"]
-    assert old_ground["core_source_bytes"]<new_ground["core_source_bytes"]
+    assert old_ground["core_source_bytes"]==new_ground["core_source_bytes"]
 
 
 def test_no_implicit_extraction_or_execution_authority_in_ground(tmp_path):
