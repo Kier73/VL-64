@@ -1,6 +1,6 @@
 """Deterministic, source-derived VL-64 monolithic seed and software Ground.
 
-The seed is a zipped Python application containing the original seven modules,
+The seed is a zipped Python application containing the eight core modules,
 a self-verifying entrypoint, a source inventory, and a structural software
 Ground. The *archive* must fit the same 64 KiB ceiling as the source runtime.
 The current project-wide experiments and tests are deliberately NOT bundled.
@@ -74,11 +74,11 @@ def program_structure(name,data):
 def input_sources(root):
     source=root/SOURCE
     files=sorted(source.glob("*.py"))
-    if (len(files)!=7 or any(not file.is_file() or file.is_symlink()
+    if (len(files)!=8 or any(not file.is_file() or file.is_symlink()
                              for file in files) or
             not (source/"__init__.py").is_file() or
             not (source/"__main__.py").is_file()):
-        raise ValueError("Expected exactly seven admitted VL-64 module files")
+        raise ValueError("Expected exactly eight admitted VL-64 module files")
     files_bytes={
         "vld/"+file.name:file.read_bytes()
         for file in files

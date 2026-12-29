@@ -45,7 +45,7 @@ def audit(path):
             raise ValueError("Unknown model seed manifest")
         sources=manifest["source_files"]
         paths=[item["path"] for item in sources]
-        if (len(paths)!=7 or paths!=sorted(paths) or
+        if (len(paths)!=8 or paths!=sorted(paths) or
                 any(not name.startswith("vld/") or name.count("/")!=1 or
                     not name.endswith(".py") for name in paths)):
             raise ValueError("Unrecognized model seed software modules")

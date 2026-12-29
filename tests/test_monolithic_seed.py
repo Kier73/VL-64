@@ -63,19 +63,22 @@ def test_monolithic_seed_runs_with_isolated_python_and_no_installed_package(tmp_
 def test_source_ground_declares_actual_modules_imports_and_public_api():
     sources=input_sources(ROOT)
     ground=synthesize_ground(sources)
-    assert len(ground["source_files"])==7
+    assert len(ground["source_files"])==8
     assert ground["core_source_bytes"]==sum(map(len,sources.values()))
     byname={x["module"]:x for x in ground["observed_program_structure"]}
     assert "vld.micro_control" in byname
+    assert "vld.micro_proof" in byname
     assert "vld.micro_translation" in byname
     assert "vld.__init__" in byname
     assert "ObserverIntention" in byname["vld.__init__"]["public_exports"]
+    assert "verify_unsat_proof" in byname["vld.__init__"]["public_exports"]
+    assert "verify_rup" in byname["vld.micro_proof"]["top_level_functions"]
     assert "GroundRegistry" in byname["vld.micro_control"]["top_level_classes"]
     assert any(r["module"]=="micro_kernel" for r in
                byname["vld.__init__"]["relative_imports"])
     assert "ObservedGround" in byname["vld.__init__"]["public_exports"]
-    assert len(ground["module_grounds"])==7
-    assert len({g["ground_digest"] for g in ground["module_grounds"]})==7
+    assert len(ground["module_grounds"])==8
+    assert len({g["ground_digest"] for g in ground["module_grounds"]})==8
     assert ground["ground_role"]=="source-derived-ground-of-module-grounds"
     assert any(edge["source_module"]=="vld.__init__" and
                edge["target_module"]=="vld.micro_kernel"
@@ -166,7 +169,7 @@ def test_monolithic_seed_exposes_individual_grounds_and_import_relations(tmp_pat
     assert modules.returncode==0,modules.stderr
     objects=json.loads(modules.stdout)
     assert objects==ground["module_grounds"]
-    assert len(objects)==7
+    assert len(objects)==8
     relations=invoke(binary,tmp_path,"seed-relations")
     assert relations.returncode==0,relations.stderr
     assert json.loads(relations.stdout)==ground["module_relations"]

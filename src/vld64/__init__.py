@@ -25,6 +25,10 @@ from .micro_substrates import (
 
 from .micro_translation import ObservedGround, ObserverIntention
 
+from .micro_proof import (
+    parse_dimacs_cnf, verify_rup, verify_lrat, verify_unsat_proof
+)
+
 from .micro_control import (
     NavigationCostVector, IntentExpr, IntentionSpec,
     EffectLedger, IntentionCompiler, QuorumAuthority,
@@ -49,5 +53,6 @@ __all__ = [
     "topk_moe_routing", "StreamPathMachine",
     "ObservedGround", "ObserverIntention", "NavigationCostVector", "IntentExpr", "IntentionSpec", "EffectLedger",
     "IntentionCompiler", "QuorumAuthority", "meta_arbitrator_utility",
-    "AutopoieticDiscoveryLoop", "verify_bundle_standalone", "run_self_verification", "GroundRegistry"
+    "AutopoieticDiscoveryLoop", "verify_bundle_standalone", "run_self_verification", "GroundRegistry",
+    "parse_dimacs_cnf", "verify_rup", "verify_lrat", "verify_unsat_proof"
 ]
