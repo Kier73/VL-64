@@ -1,0 +1,177 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "platforms": [
+      "linux",
+      "windows",
+      "darwin"
+    ],
+    "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11,<3.14",
+    "python_min": "3.11",
+    "zero_float_wire": true
+  },
+  "dependencies": [
+    {
+      "identity": "vl.rup-verifier",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    },
+    {
+      "identity": "algosolve.lrat-symbreak-proof-factory",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
+  "executable_artifacts": [
+    {
+      "entrypoint": "vld64.micro_proof:verify_unsat_proof",
+      "id": "micro-proof-verifier",
+      "kind": "python_callable",
+      "name": "micro-proof-verifier",
+      "path": "src/vld64/micro_proof.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "c5c942802c9c196f00ce13e2d94806ae1802e011fc34ef2d3390510a74d3317a",
+      "size_bytes": 3995
+    }
+  ],
+  "identity": "vl64.micro-proof-verifier",
+  "input_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "cnf": "str",
+      "format": "str",
+      "proof": "str"
+    },
+    "media_type": "application/json",
+    "properties": {
+      "cnf": {
+        "type": "string"
+      },
+      "format": {
+        "type": "string"
+      },
+      "proof": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "cnf",
+      "proof",
+      "format"
+    ],
+    "required_fields": [
+      "cnf",
+      "proof",
+      "format"
+    ],
+    "required_invariants": [
+      "bounded",
+      "deterministic"
+    ],
+    "schema": "vl.proof.refutation.request.v1",
+    "type": "object"
+  },
+  "intention": "Verify bounded RUP/LRAT micro-proofs and emit deterministic proof verdicts. Domain: formal-proof. Operations: verify-rup, verify-lrat, hash-proof. Tags: peer-export, strict-envelope.",
+  "invariants": [
+    "deterministic",
+    "fail_closed",
+    "zero_float",
+    "content_addressed",
+    "bounded"
+  ],
+  "output_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "format": "str",
+      "proof_sha256": "str",
+      "valid": "bool"
+    },
+    "guaranteed_invariants": [
+      "deterministic",
+      "fail_closed",
+      "zero_float",
+      "content_addressed"
+    ],
+    "media_type": "application/json",
+    "properties": {
+      "format": {
+        "type": "string"
+      },
+      "proof_sha256": {
+        "type": "string"
+      },
+      "valid": {
+        "type": "boolean"
+      }
+    },
+    "provided_fields": [
+      "valid",
+      "proof_sha256",
+      "format"
+    ],
+    "required": [
+      "valid",
+      "proof_sha256",
+      "format"
+    ],
+    "schema": "vl.proof.verdict.v1",
+    "type": "object"
+  },
+  "provenance": {
+    "author": "Kier73",
+    "created_at": "2026-12-30T03:33:30.304Z",
+    "created_by": "Kier73 capability mesh",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "16ce6c2630a181a2f37f79ba0779a1c6fa58822d954413d5b027c85d203c021c",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "producer": "Kier73/VL-64",
+    "supersedes": null
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "external_packages": [],
+    "max_bytes_transferred": 1,
+    "max_memory_bytes": 67108864,
+    "max_memory_mb": 64,
+    "max_time_ms": 30000,
+    "max_wall_seconds": 30,
+    "network_required": false,
+    "requires_gpu": false,
+    "requires_native_rust": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Kier73/VL-64",
+  "source_revision": "083fb608452c828aad0467874ec26c8413f02806",
+  "verification_evidence": {
+    "checks_passed": 1,
+    "evidence_digest": "b6f8355ae4ff4f4dec97c3078904a4173adbacb9cda3de4560bd8b59419bc6ee",
+    "evidence_record": {
+      "artifact_path": "src/vld64/micro_proof.py",
+      "artifact_sha256": "c5c942802c9c196f00ce13e2d94806ae1802e011fc34ef2d3390510a74d3317a",
+      "job_id": 162616256203,
+      "repository": "Kier73/VL-64",
+      "source_revision": "083fb608452c828aad0467874ec26c8413f02806",
+      "test_suite": "tests/test_rup_lrat_verifier.py",
+      "test_suite_sha256": "fc6ead3edc7bc14e033b405a00b0b688b07224d7971b01be9b297ed8dac6db0f",
+      "workflow_conclusion": "success",
+      "workflow_log_sha256": "c277cb05c1d49667993964b2cce6e42434aefa4d4efc83e370c6ccd1e8cd8b40",
+      "workflow_run_id": 52557652564
+    },
+    "evidence_sha256": "b6f8355ae4ff4f4dec97c3078904a4173adbacb9cda3de4560bd8b59419bc6ee",
+    "failed_count": 0,
+    "passed": true,
+    "status": "VERIFIED",
+    "test_vectors": [
+      "tests/test_rup_lrat_verifier.py",
+      "run:52557652564:success"
+    ],
+    "verifier": "GitHub Actions",
+    "workflow_run_id": 52557652564,
+    "workflow_url": "https://github.com/Kier73/VL-64/actions/runs/52557652564"
+  },
+  "version": "1.0.0"
+}
