@@ -74,19 +74,7 @@
     "schema": "vl.observation.sample.v1",
     "type": "object"
   },
-  "intention": {
-    "domain": "formal-translation",
-    "goal": "Translate observed finite byte and proof structures into bounded micro-translation grounds.",
-    "operations": [
-      "translate-observation",
-      "construct-ground",
-      "hash-translation"
-    ],
-    "tags": [
-      "peer-export",
-      "strict-envelope"
-    ]
-  },
+  "intention": "Translate observed finite byte and proof structures into bounded micro-translation grounds. Domain: formal-translation. Operations: translate-observation, construct-ground, hash-translation. Tags: peer-export, strict-envelope.",
   "invariants": [
     "deterministic",
     "bounded",
@@ -134,7 +122,7 @@
     "created_at": "2026-12-30T03:33:30.304Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "dac68c69fd47dc8d42ff66fab6b22cc5ce9970927f89ecabbf14decc45190639",
+    "envelope_sha256": "41984b93822e5c9f7a162f9236a5c0202f3b29ce795c56746d895b1951c3d559",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/VL-64",
