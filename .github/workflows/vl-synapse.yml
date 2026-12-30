@@ -1,0 +1,20 @@
+name: VL Synaptic Bus — capability updates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "capabilities/**"
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    uses: Kier73/In-Formation-Space/.github/workflows/vl-synapse-dispatch-reusable.yml@main
+    with:
+      source_repository: ${{ github.repository }}
+      source_sha: ${{ github.sha }}
+      source_branch: ${{ github.ref_name }}
+    secrets:
+      vl_synapse_token: ${{ secrets.VL_SYNAPSE_TOKEN }}
