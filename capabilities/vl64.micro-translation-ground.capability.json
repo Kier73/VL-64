@@ -1,0 +1,186 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "platforms": [
+      "linux",
+      "windows",
+      "darwin"
+    ],
+    "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11,<3.14",
+    "python_min": "3.11",
+    "zero_float_wire": false
+  },
+  "dependencies": [
+    {
+      "identity": "intelligent-emulation.adaptive-interpreter-generator",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    },
+    {
+      "identity": "vl.rup-verifier",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
+  "executable_artifacts": [
+    {
+      "entrypoint": "vld64.micro_translation:ObservedGround",
+      "id": "micro-translation-ground",
+      "kind": "python_callable",
+      "name": "micro-translation-ground",
+      "path": "src/vld64/micro_translation.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "031df6c41155b42db0ee3575693f89e910ab144cde10ebc9bcd103025a1687b2",
+      "size_bytes": 11532
+    }
+  ],
+  "identity": "vl64.micro-translation-ground",
+  "input_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "observation_sha256": "str",
+      "probe_bytes": "int",
+      "probe_kind": "str"
+    },
+    "media_type": "application/json",
+    "properties": {
+      "observation_sha256": {
+        "type": "string"
+      },
+      "probe_bytes": {
+        "type": "integer"
+      },
+      "probe_kind": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "observation_sha256",
+      "probe_kind",
+      "probe_bytes"
+    ],
+    "required_fields": [
+      "observation_sha256",
+      "probe_kind",
+      "probe_bytes"
+    ],
+    "required_invariants": [
+      "bounded",
+      "content_addressed"
+    ],
+    "schema": "vl.observation.sample.v1",
+    "type": "object"
+  },
+  "intention": {
+    "domain": "formal-translation",
+    "goal": "Translate observed finite byte and proof structures into bounded micro-translation grounds.",
+    "operations": [
+      "translate-observation",
+      "construct-ground",
+      "hash-translation"
+    ],
+    "tags": [
+      "peer-export",
+      "strict-envelope"
+    ]
+  },
+  "invariants": [
+    "deterministic",
+    "bounded",
+    "content_addressed"
+  ],
+  "output_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "ground_sha256": "str",
+      "prediction": "str",
+      "translation_count": "int"
+    },
+    "guaranteed_invariants": [
+      "deterministic",
+      "bounded",
+      "content_addressed"
+    ],
+    "media_type": "application/json",
+    "properties": {
+      "ground_sha256": {
+        "type": "string"
+      },
+      "prediction": {
+        "type": "string"
+      },
+      "translation_count": {
+        "type": "integer"
+      }
+    },
+    "provided_fields": [
+      "ground_sha256",
+      "prediction",
+      "translation_count"
+    ],
+    "required": [
+      "ground_sha256",
+      "prediction",
+      "translation_count"
+    ],
+    "schema": "vl.observation.ground.v1",
+    "type": "object"
+  },
+  "provenance": {
+    "author": "Kier73",
+    "created_at": "2026-12-30T03:33:30.304Z",
+    "created_by": "Kier73 capability mesh",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "dac68c69fd47dc8d42ff66fab6b22cc5ce9970927f89ecabbf14decc45190639",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "producer": "Kier73/VL-64",
+    "supersedes": null
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "external_packages": [],
+    "max_bytes_transferred": 1,
+    "max_memory_bytes": 67108864,
+    "max_memory_mb": 64,
+    "max_time_ms": 30000,
+    "max_wall_seconds": 30,
+    "network_required": false,
+    "requires_gpu": false,
+    "requires_native_rust": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Kier73/VL-64",
+  "source_revision": "083fb608452c828aad0467874ec26c8413f02806",
+  "verification_evidence": {
+    "checks_passed": 1,
+    "evidence_digest": "d40a44a169d7ec225a79e4203f971c99986d04b7e820110c3b77ee913889c0c5",
+    "evidence_record": {
+      "artifact_path": "src/vld64/micro_translation.py",
+      "artifact_sha256": "031df6c41155b42db0ee3575693f89e910ab144cde10ebc9bcd103025a1687b2",
+      "job_id": 162616256203,
+      "repository": "Kier73/VL-64",
+      "source_revision": "083fb608452c828aad0467874ec26c8413f02806",
+      "test_suite": "tests/test_translation.py",
+      "test_suite_sha256": "4c46768d2ab0d102a80ab1ff9988271440d401f8c5c8c9779f759e7f35acc43a",
+      "workflow_conclusion": "success",
+      "workflow_log_sha256": "c277cb05c1d49667993964b2cce6e42434aefa4d4efc83e370c6ccd1e8cd8b40",
+      "workflow_run_id": 52557652564
+    },
+    "evidence_sha256": "d40a44a169d7ec225a79e4203f971c99986d04b7e820110c3b77ee913889c0c5",
+    "failed_count": 0,
+    "passed": true,
+    "status": "VERIFIED",
+    "test_vectors": [
+      "tests/test_translation.py",
+      "run:52557652564:success"
+    ],
+    "verifier": "GitHub Actions",
+    "workflow_run_id": 52557652564,
+    "workflow_url": "https://github.com/Kier73/VL-64/actions/runs/52557652564"
+  },
+  "version": "1.0.0"
+}
