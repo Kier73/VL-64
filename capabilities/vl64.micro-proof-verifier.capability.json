@@ -74,19 +74,7 @@
     "schema": "vl.proof.refutation.request.v1",
     "type": "object"
   },
-  "intention": {
-    "domain": "formal-proof",
-    "goal": "Verify bounded RUP/LRAT micro-proofs and emit deterministic proof verdicts.",
-    "operations": [
-      "verify-rup",
-      "verify-lrat",
-      "hash-proof"
-    ],
-    "tags": [
-      "peer-export",
-      "strict-envelope"
-    ]
-  },
+  "intention": "Verify bounded RUP/LRAT micro-proofs and emit deterministic proof verdicts. Domain: formal-proof. Operations: verify-rup, verify-lrat, hash-proof. Tags: peer-export, strict-envelope.",
   "invariants": [
     "deterministic",
     "fail_closed",
@@ -137,7 +125,7 @@
     "created_at": "2026-12-30T03:33:30.304Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "6dcdb610c596e107ccbaeb4162169f94e0457df38ea19821d2c4106ec6eda728",
+    "envelope_sha256": "16ce6c2630a181a2f37f79ba0779a1c6fa58822d954413d5b027c85d203c021c",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/VL-64",
